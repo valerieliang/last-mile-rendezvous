@@ -29,6 +29,8 @@ def main():
     ap.add_argument("--drone-args", default="--stop-success 0.95",
                     help="extra args for train_drone.py (quoted string)")
     ap.add_argument("--eval-episodes", type=int, default=1000)
+    ap.add_argument("--force", action="store_true",
+                    help="redo seeds that already have runs/seed<N>/metrics.json")
     ap.add_argument("--skip-training", action="store_true",
                     help="only evaluate existing runs/seed<N>/ checkpoints")
     args = ap.parse_args()
@@ -40,6 +42,13 @@ def main():
         os.makedirs(os.path.join(HERE, d), exist_ok=True)
         truck, drone = os.path.join(d, "truck.pt"), os.path.join(d, "drone.pt")
         metrics = os.path.join(d, "metrics.json")
+        if os.path.exists(os.path.join(HERE, metrics)) and not args.force:
+            print(f"Seed {s}: metrics.json found, skipping (use --force).")
+            with open(os.path.join(HERE, metrics)) as f:
+                m = json.load(f)
+            m["seed"] = s
+            results.append(m)
+            continue
         common = ["--device", args.device, "--grid-size", str(args.grid_size),
                   "--seed", str(s)]
         if not args.skip_training:

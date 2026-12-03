@@ -3,8 +3,7 @@
 Code for "Decentralized Multi-Agent Reinforcement Learning for Hybrid
 Truck-Drone Last-Mile Delivery" (Liang, Deniz, Chakraborty, TRB 2026).
 
-Author preprint (IEEE format, reformatted by the authors; the TRB proceedings version is the citable record): [Liang_Deniz_Chakraborty_2026_Decentralized_MARL_Truck_Drone_LMD.pdf](Liang_Deniz_Chakraborty_2026_Decentralized_MARL_Truck_Drone_LMD.pdf). LaTeX source of the IEEE version: `paper/ieee_paper.tex`
-(build with `pdflatex`/`bibtex` next to `references.bib` and the paper's `figures/`).
+Author preprint (IEEE format, reformatted by the authors; the TRB proceedings version is the citable record): [Liang_Deniz_Chakraborty_2026_Decentralized_MARL_Truck_Drone_LMD.pdf](Liang_Deniz_Chakraborty_2026_Decentralized_MARL_Truck_Drone_LMD.pdf)
 
 - Truck agent: DQN (double DQN, prioritized replay, hard target updates).
 - Drone agent: one PPO policy with a shared encoder and phase-specific
